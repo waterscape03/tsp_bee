@@ -1,0 +1,40 @@
+# Configuration for Bee Algorithm TSP with Crazyflie Drone
+# Adjust parameters to tune optimization and flight behavior
+
+# TSP Problem Configuration
+tsp:
+  num_cities: 12              # Number of cities to generate (10-15 recommended)
+  grid_size: 4                # Grid dimension (4x4 = 16 possible positions)
+  spacing: 2.5                # Distance between grid points (meters)
+  altitude_range: [1.0, 3.0]  # Min and max altitude for cities (meters)
+  xy_jitter: 0.3              # Random offset in x,y directions (meters)
+
+# Bee Algorithm Parameters
+bee_algorithm:
+  colony_size: 40             # Number of bees in colony (30-50 recommended)
+  max_iterations: 100         # Maximum optimization iterations
+  limit: 20                   # Abandonment limit for scout bees
+
+# Flight Controller Parameters
+flight:
+  target_velocity: 0.6        # Target flight speed (m/s) - lower is more accurate
+  waypoint_threshold: 0.15    # Distance threshold to consider waypoint reached (m)
+  hover_motor_speed: 380.0    # Base motor speed for hovering (rad/s)
+  
+  # PID Gains (conservative for stability)
+  kp_xy: 5.0                  # Proportional gain for horizontal position
+  kd_xy: 8.0                  # Derivative gain for horizontal position
+  kp_z: 10.0                  # Proportional gain for altitude
+  kd_z: 5.0                   # Derivative gain for altitude
+  kp_yaw: 2.0                 # Proportional gain for yaw control
+
+# Output Configuration
+output:
+  plot_dir: "output"          # Directory for saving plots
+  waypoints_file: "controllers/crazyflie_tsp/waypoints.json"  # Path to waypoints file
+
+# Notes:
+# - Increase colony_size and max_iterations for better optimization (slower runtime)
+# - Decrease target_velocity and waypoint_threshold for higher accuracy (slower flight)
+# - Adjust PID gains if drone oscillates (reduce kp) or responds slowly (increase kp)
+# - Higher altitude_range adds 3D complexity but may cause stability issues

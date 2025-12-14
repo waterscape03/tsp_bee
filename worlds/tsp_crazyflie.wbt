@@ -1,0 +1,291 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/bitcraze/crazyflie/protos/Crazyflie.proto"
+
+WorldInfo {
+  info [
+    "Bee Algorithm TSP with Crazyflie Drone"
+    "3D city waypoint navigation optimized by Bee Colony Optimization"
+  ]
+  title "TSP Crazyflie - Bee Algorithm"
+  basicTimeStep 16
+  contactProperties [
+    ContactProperties {
+      material2 "ground"
+      coulombFriction [
+        0.5
+      ]
+    }
+  ]
+}
+Viewpoint {
+  orientation 0.35 0.72 -0.60 1.85
+  position -3.5 -8.0 8.5
+  follow "Crazyflie"
+  followType "Mounted Shot"
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  translation 5 5 0
+  floorSize 15 15
+  floorTileSize 1 1
+  wallHeight 0.1
+}
+
+# Crazyflie Drone
+Crazyflie {
+  translation 0.5 0.5 1.5
+  rotation 0 0 1 0
+  name "Crazyflie"
+  controller "crazyflie_tsp"
+}
+
+# City Markers - Random Colors
+# These will be generated based on the TSP solution
+# Position coordinates should match the waypoints.json after Stage 1
+
+DEF CITY_0 Solid {
+  translation 0 0 1.5
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.8 0.1 0.2
+        metalness 0
+        roughness 0.5
+      }
+      geometry Sphere {
+        radius 0.15
+      }
+    }
+  ]
+  name "city_0"
+  boundingObject Sphere {
+    radius 0.15
+  }
+}
+
+DEF CITY_1 Solid {
+  translation 2.5 0 2.0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.1 0.7 0.3
+        metalness 0
+        roughness 0.5
+      }
+      geometry Sphere {
+        radius 0.15
+      }
+    }
+  ]
+  name "city_1"
+  boundingObject Sphere {
+    radius 0.15
+  }
+}
+
+DEF CITY_2 Solid {
+  translation 5.0 0 1.2
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.2 0.3 0.9
+        metalness 0
+        roughness 0.5
+      }
+      geometry Sphere {
+        radius 0.15
+      }
+    }
+  ]
+  name "city_2"
+  boundingObject Sphere {
+    radius 0.15
+  }
+}
+
+DEF CITY_3 Solid {
+  translation 7.5 0 2.5
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.9 0.8 0.1
+        metalness 0
+        roughness 0.5
+      }
+      geometry Sphere {
+        radius 0.15
+      }
+    }
+  ]
+  name "city_3"
+  boundingObject Sphere {
+    radius 0.15
+  }
+}
+
+DEF CITY_4 Solid {
+  translation 0 2.5 1.8
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.9 0.1 0.8
+        metalness 0
+        roughness 0.5
+      }
+      geometry Sphere {
+        radius 0.15
+      }
+    }
+  ]
+  name "city_4"
+  boundingObject Sphere {
+    radius 0.15
+  }
+}
+
+DEF CITY_5 Solid {
+  translation 2.5 2.5 2.8
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.1 0.9 0.9
+        metalness 0
+        roughness 0.5
+      }
+      geometry Sphere {
+        radius 0.15
+      }
+    }
+  ]
+  name "city_5"
+  boundingObject Sphere {
+    radius 0.15
+  }
+}
+
+DEF CITY_6 Solid {
+  translation 5.0 2.5 1.4
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.6 0.4 0.1
+        metalness 0
+        roughness 0.5
+      }
+      geometry Sphere {
+        radius 0.15
+      }
+    }
+  ]
+  name "city_6"
+  boundingObject Sphere {
+    radius 0.15
+  }
+}
+
+DEF CITY_7 Solid {
+  translation 7.5 2.5 2.2
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.3 0.1 0.5
+        metalness 0
+        roughness 0.5
+      }
+      geometry Sphere {
+        radius 0.15
+      }
+    }
+  ]
+  name "city_7"
+  boundingObject Sphere {
+    radius 0.15
+  }
+}
+
+DEF CITY_8 Solid {
+  translation 0 5.0 1.6
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.9 0.5 0.2
+        metalness 0
+        roughness 0.5
+      }
+      geometry Sphere {
+        radius 0.15
+      }
+    }
+  ]
+  name "city_8"
+  boundingObject Sphere {
+    radius 0.15
+  }
+}
+
+DEF CITY_9 Solid {
+  translation 2.5 5.0 2.6
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.8 0.3
+        metalness 0
+        roughness 0.5
+      }
+      geometry Sphere {
+        radius 0.15
+      }
+    }
+  ]
+  name "city_9"
+  boundingObject Sphere {
+    radius 0.15
+  }
+}
+
+DEF CITY_10 Solid {
+  translation 5.0 5.0 1.9
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.2 0.6 0.7
+        metalness 0
+        roughness 0.5
+      }
+      geometry Sphere {
+        radius 0.15
+      }
+    }
+  ]
+  name "city_10"
+  boundingObject Sphere {
+    radius 0.15
+  }
+}
+
+DEF CITY_11 Solid {
+  translation 7.5 5.0 2.4
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.8 0.2 0.6
+        metalness 0
+        roughness 0.5
+      }
+      geometry Sphere {
+        radius 0.15
+      }
+    }
+  ]
+  name "city_11"
+  boundingObject Sphere {
+    radius 0.15
+  }
+}
